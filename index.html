@@ -1,0 +1,2091 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="Presentasi web interaktif proyek Jembatan Sungai Mose — draf yang dapat diedit." name="description"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#071713" name="theme-color"/>
+  <title>
+   Jembatan Sungai Mose — Presentasi Proyek
+  </title>
+  <style>
+   :root {
+  --ink: #f3f6ee;
+  --muted: #a9b9ae;
+  --soft: #d7e1d7;
+  --bg: #071713;
+  --panel: #10251e;
+  --line: rgba(220,239,220,.16);
+  --accent: #c9e86a;
+  --accent2: #70cbb0;
+  --orange: #f1b77e;
+  --mx: 0;
+  --my: 0;
+  --slide: 0;
+  --ease: cubic-bezier(.2,.75,.2,1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body {
+  background: radial-gradient(ellipse at 70% 12%,#17362a 0%,#0b211a 38%,#06120f 100%);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.shell {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 20;
+  left: clamp(18px,4vw,64px);
+  right: clamp(18px,4vw,64px);
+  top: clamp(15px,3vh,30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(201,232,106,.55);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: -.08em;
+  box-shadow: 0 0 28px rgba(201,232,106,.13);
+}
+
+.brand-text {
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #dfe9db;
+  line-height: 1.5;
+}
+
+.brand-text span {
+  display: block;
+  color: #92a79a;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.draft-pill {
+  border: 1px solid rgba(241,183,126,.38);
+  color: #f3c99d;
+  background: rgba(76,44,23,.24);
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  height: 38px;
+  width: 38px;
+  border: 1px solid var(--line);
+  background: rgba(8,23,18,.52);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: .25s var(--ease);
+  backdrop-filter: blur(10px);
+}
+
+.icon-btn:hover,.nav-btn:hover {
+  border-color: rgba(201,232,106,.62);
+  background: rgba(201,232,106,.1);
+  transform: translateY(-2px);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(84px,12vh,122px) clamp(22px,8vw,128px) clamp(82px,12vh,116px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0,25px,0) scale(.985);
+  transition: opacity .65s var(--ease),transform .8s var(--ease),visibility .8s;
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0,0,0) scale(1);
+  z-index: 2;
+}
+
+.slide.exit-up {
+  transform: translate3d(0,-28px,0) scale(.985);
+}
+
+.eyebrow {
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.eyebrow:before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--accent);
+  opacity: .8;
+}
+
+h1,h2,h3,p {
+  margin-top: 0;
+}
+
+h1 {
+  font-weight: 500;
+  font-size: clamp(46px,7.6vw,112px);
+  line-height: .93;
+  letter-spacing: -.075em;
+  margin-bottom: 24px;
+  max-width: 900px;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+h2 {
+  font-size: clamp(34px,5vw,66px);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1.02;
+  margin-bottom: 18px;
+  max-width: 820px;
+}
+
+h3 {
+  font-size: clamp(17px,1.55vw,22px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  margin-bottom: 9px;
+}
+
+.lead {
+  font-size: clamp(14px,1.4vw,18px);
+  line-height: 1.7;
+  color: #b8c8bb;
+  max-width: 610px;
+  margin-bottom: 0;
+}
+
+.micro {
+  font-size: 10px;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: #90a69a;
+}
+
+.cover-copy {
+  position: relative;
+  z-index: 5;
+  max-width: 780px;
+  transform: translate3d(calc(var(--mx)*-5px),calc(var(--my)*-4px),0);
+  transition: transform .2s ease-out;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 34px;
+}
+
+.meta-chip {
+  border: 1px solid rgba(213,230,213,.2);
+  border-radius: 999px;
+  padding: 9px 13px;
+  color: #d4e0d5;
+  font-size: 10px;
+  letter-spacing: .08em;
+  background: rgba(5,21,16,.3);
+  backdrop-filter: blur(8px);
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.hero-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(6,18,14,.95) 0%,rgba(6,18,14,.74) 37%,rgba(6,18,14,.16) 78%),linear-gradient(0deg,rgba(6,18,14,.88),transparent 40%);
+}
+
+.scene {
+  position: absolute;
+  inset: -3%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my)*-1.5deg)) rotateY(calc(var(--mx)*1.8deg));
+  transition: transform .25s ease-out;
+}
+
+.orbit {
+  position: absolute;
+  width: min(60vw,780px);
+  height: min(60vw,780px);
+  border: 1px solid rgba(201,232,106,.13);
+  border-radius: 50%;
+  right: -5%;
+  top: 8%;
+  transform: translate3d(calc(var(--mx)*-10px),calc(var(--my)*-8px),0) rotateX(66deg) rotateZ(-24deg);
+  box-shadow: 0 0 100px rgba(112,203,176,.06),inset 0 0 100px rgba(112,203,176,.03);
+}
+
+.orbit:before,.orbit:after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(201,232,106,.11);
+  border-radius: 50%;
+}
+
+.orbit:after {
+  inset: 25%;
+}
+
+.side-note {
+  position: absolute;
+  z-index: 4;
+  right: clamp(20px,5vw,72px);
+  bottom: clamp(100px,14vh,140px);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 9px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(219,235,219,.58);
+}
+
+.scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c6d4c8;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-top: 48px;
+}
+
+.scroll-cue span {
+  height: 1px;
+  width: 44px;
+  background: var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-cue span:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: translateX(-100%);
+  animation: scan 2s infinite;
+}
+
+@keyframes scan {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(260px,.82fr);
+  gap: clamp(30px,7vw,110px);
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(140deg,rgba(22,49,39,.78),rgba(9,27,20,.5));
+  border-radius: 22px;
+  padding: clamp(20px,3vw,34px);
+  box-shadow: 0 24px 90px rgba(0,0,0,.2);
+  backdrop-filter: blur(16px);
+}
+
+.location-stack {
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+
+.location-row {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 13px;
+  align-items: center;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.location-row:last-child {
+  border-bottom: 0;
+}
+
+.loc-num {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201,232,106,.35);
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.loc-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #8fa69a;
+  margin-bottom: 5px;
+}
+
+.loc-value {
+  font-size: 16px;
+  color: #edf4e9;
+}
+
+.loc-status {
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #edbd8c;
+  white-space: nowrap;
+}
+
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 38px;
+  max-width: 1160px;
+}
+
+.purpose-card {
+  min-height: 205px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,rgba(22,50,38,.72),rgba(8,27,20,.48));
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .35s var(--ease),border-color .35s;
+}
+
+.purpose-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(201,232,106,.42);
+}
+
+.purpose-card:after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(201,232,106,.12);
+  border-radius: 50%;
+  right: -65px;
+  bottom: -75px;
+  box-shadow: 0 0 0 18px rgba(201,232,106,.025),0 0 0 38px rgba(201,232,106,.018);
+}
+
+.card-index {
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--accent);
+  margin-bottom: 30px;
+}
+
+.purpose-card p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #aebfb2;
+  margin: 0;
+  max-width: 235px;
+}
+
+.small-note {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #8da497;
+  margin-top: 20px;
+  letter-spacing: .04em;
+}
+
+.data-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.data-cell {
+  padding: 17px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(14,35,27,.65);
+  min-height: 102px;
+}
+
+.data-cell .data-name {
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #95aa9c;
+  margin-bottom: 15px;
+}
+
+.data-cell .data-val {
+  font-size: 14px;
+  color: #e3ece1;
+}
+
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #f1c18e;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  margin-top: 9px;
+}
+
+.pending:before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #eeb477;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #eeb477;
+}
+
+.map-visual {
+  height: min(54vh,460px);
+  min-height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  background: #10291f;
+  box-shadow: 0 30px 90px rgba(0,0,0,.25);
+}
+
+.map-label {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  background: rgba(5,20,15,.72);
+  border: 1px solid rgba(230,244,226,.14);
+  border-radius: 10px;
+  padding: 10px 13px;
+  backdrop-filter: blur(10px);
+}
+
+.map-label b {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.map-label span {
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9db2a1;
+}
+
+.bridge-wrap {
+  position: relative;
+  width: 100%;
+  height: min(57vh,500px);
+  min-height: 310px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 32%,#244d3c,#0b241b 70%);
+  box-shadow: 0 30px 90px rgba(0,0,0,.28);
+}
+
+.concept-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(241,183,126,.35);
+  background: rgba(62,39,23,.5);
+  color: #f2c79d;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 0;
+  margin-top: 42px;
+  position: relative;
+}
+
+.process:before {
+  content: "";
+  height: 1px;
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 16px;
+  background: linear-gradient(90deg,var(--accent),rgba(201,232,106,.12));
+}
+
+.step {
+  position: relative;
+  padding: 0 13px 0 0;
+}
+
+.step-dot {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201,232,106,.55);
+  background: #10261d;
+  color: var(--accent);
+  font-size: 10px;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 21px;
+  box-shadow: 0 0 0 7px rgba(201,232,106,.04);
+}
+
+.step h3 {
+  font-size: 15px;
+  line-height: 1.25;
+  max-width: 150px;
+}
+
+.step p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #9fb1a4;
+  max-width: 170px;
+  margin: 0;
+}
+
+.decision-list {
+  display: grid;
+  gap: 0;
+  margin-top: 23px;
+}
+
+.decision {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.decision:last-child {
+  border: 0;
+}
+
+.decision .n {
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: .12em;
+}
+
+.decision .q {
+  font-size: 13px;
+  color: #e3ece1;
+}
+
+.decision .s {
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #eabb88;
+}
+
+.close-scene {
+  position: absolute;
+  inset: 0;
+  opacity: .64;
+}
+
+.closing {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.closing h2 {
+  font-size: clamp(42px,7vw,92px);
+  max-width: 850px;
+}
+
+.closing h2 span {
+  color: var(--accent);
+}
+
+.closing .lead {
+  max-width: 560px;
+}
+
+.bottom-bar {
+  position: absolute;
+  z-index: 25;
+  left: clamp(18px,4vw,64px);
+  right: clamp(18px,4vw,64px);
+  bottom: clamp(15px,3vh,28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+  min-width: 70px;
+}
+
+.counter strong {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.counter span {
+  font-size: 10px;
+  color: #82978a;
+}
+
+.progress {
+  height: 2px;
+  background: rgba(225,241,223,.14);
+  flex: 1;
+  max-width: 320px;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 14.285%;
+  background: var(--accent);
+  transition: width .65s var(--ease);
+  box-shadow: 0 0 14px rgba(201,232,106,.5);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn {
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(8,23,18,.62);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: .25s var(--ease);
+  backdrop-filter: blur(10px);
+}
+
+.nav-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.nav-btn.primary {
+  background: var(--accent);
+  color: #142318;
+  border-color: var(--accent);
+  font-weight: 650;
+}
+
+.nav-btn.primary:hover {
+  background: #d9f28b;
+  border-color: #d9f28b;
+}
+
+.nav-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.slide-index {
+  position: absolute;
+  z-index: 6;
+  right: clamp(22px,5vw,70px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 10px;
+}
+
+.index-dot {
+  border: 0;
+  padding: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(226,239,225,.28);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.index-dot.active {
+  height: 22px;
+  border-radius: 5px;
+  background: var(--accent);
+}
+
+.menu {
+  position: absolute;
+  z-index: 40;
+  right: clamp(18px,4vw,64px);
+  top: 70px;
+  width: min(310px,calc(100vw - 36px));
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(7,24,17,.94);
+  box-shadow: 0 24px 80px rgba(0,0,0,.42);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: .25s var(--ease);
+}
+
+.menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  color: #d8e4d8;
+  font-size: 12px;
+}
+
+.menu button:hover {
+  background: rgba(201,232,106,.1);
+}
+
+.menu button span {
+  font-size: 9px;
+  color: var(--accent);
+  letter-spacing: .1em;
+}
+
+.help {
+  position: absolute;
+  z-index: 10;
+  left: clamp(18px,4vw,64px);
+  bottom: 78px;
+  font-size: 9px;
+  color: rgba(182,200,185,.55);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s var(--ease),transform .75s var(--ease);
+}
+
+.active .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.active .reveal.d2 {
+  transition-delay: .12s;
+}
+
+.active .reveal.d3 {
+  transition-delay: .23s;
+}
+
+.active .reveal.d4 {
+  transition-delay: .34s;
+}
+
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width:900px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .map-visual {
+    height: 34vh;
+    min-height: 210px;
+  }
+
+  .bridge-wrap {
+    height: 37vh;
+    min-height: 235px;
+  }
+
+  .slide {
+    padding-left: 7vw;
+    padding-right: 7vw;
+  }
+
+  .slide-index {
+    display: none;
+  }
+
+  .purpose-card {
+    min-height: 180px;
+  }
+
+  .process {
+    grid-template-columns: repeat(5,minmax(115px,1fr));
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  .process:before {
+    right: auto;
+    width: 90%;
+  }
+
+  .step {
+    min-width: 115px;
+  }
+}
+
+@media (max-width:600px) {
+  .draft-pill {
+    display: none;
+  }
+
+  .topbar {
+    top: 14px;
+  }
+
+  .brand-text {
+    font-size: 9px;
+  }
+
+  .brand-text span {
+    font-size: 8px;
+  }
+
+  .slide {
+    padding: 82px 22px 90px;
+    align-items: center;
+  }
+
+  .cover-meta {
+    gap: 6px;
+    margin-top: 24px;
+  }
+
+  .meta-chip {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .side-note {
+    display: none;
+  }
+
+  .hero-art:after {
+    background: linear-gradient(90deg,rgba(6,18,14,.9),rgba(6,18,14,.43)),linear-gradient(0deg,rgba(6,18,14,.9),transparent 60%);
+  }
+
+  .purpose-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 23px;
+  }
+
+  .purpose-card {
+    min-height: 120px;
+    padding: 16px;
+  }
+
+  .card-index {
+    margin-bottom: 12px;
+  }
+
+  .purpose-card p {
+    max-width: none;
+  }
+
+  .data-layout {
+    gap: 8px;
+  }
+
+  .data-cell {
+    min-height: 90px;
+    padding: 13px;
+  }
+
+  .data-cell .data-name {
+    font-size: 9px;
+    margin-bottom: 10px;
+  }
+
+  .location-row {
+    grid-template-columns: 34px 1fr auto;
+    gap: 9px;
+    padding: 14px 0;
+  }
+
+  .loc-value {
+    font-size: 14px;
+  }
+
+  .loc-status {
+    font-size: 8px;
+  }
+
+  .bottom-bar {
+    bottom: 13px;
+  }
+
+  .nav-btn {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+
+  .nav-btn .word {
+    display: none;
+  }
+
+  .progress {
+    max-width: 90px;
+  }
+
+  .help {
+    display: none;
+  }
+
+  .counter {
+    min-width: 55px;
+  }
+
+  .counter strong {
+    font-size: 14px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  .decision {
+    grid-template-columns: 24px 1fr;
+  }
+
+  .decision .s {
+    grid-column: 2;
+  }
+
+  .map-visual {
+    height: 30vh;
+    min-height: 195px;
+  }
+
+  .bridge-wrap {
+    height: 31vh;
+    min-height: 210px;
+  }
+
+  .process {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================================
+   PHOTO SLOTS — EDIT PHOTO HERE
+   Keep the .photo-placeholder wrapper and place the <img>
+   directly inside it. The image will fill the frame and be
+   cropped neatly with object-fit: cover.
+   ========================================================= */
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border-radius: inherit;
+  text-align: center;
+  color: rgba(241, 247, 237, 0.9);
+  background: radial-gradient(circle at 72% 25%, rgba(201, 232, 106, 0.14), transparent 27%),
+      radial-gradient(circle at 20% 82%, rgba(112, 203, 176, 0.17), transparent 34%),
+      linear-gradient(135deg, #183b2e, #0b211a 58%, #071713);
+}
+
+/* The old dashed inset decoration is intentionally removed. */
+.photo-placeholder::before {
+  content: none;
+  display: none;
+}
+
+.photo-placeholder__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 360px;
+  padding: 24px;
+}
+
+.photo-placeholder__kicker {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.photo-placeholder__content strong {
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.photo-placeholder__hint {
+  color: rgba(226, 238, 224, 0.68);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.photo-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: inherit;
+}
+
+/* Hide the helper copy once a real image has been inserted. */
+.photo-placeholder:has(> .photo-image) .photo-placeholder__content {
+  display: none;
+}
+
+/* A subtle movement is applied only to the cover photograph. */
+.scene .photo-placeholder {
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+
+.scene .photo-image {
+  transform: translate3d(calc(var(--mx) * -8px), calc(var(--my) * -6px), 0) scale(1.04);
+}
+
+.map-visual .photo-placeholder,
+.bridge-wrap .photo-placeholder,
+.close-scene .photo-placeholder,
+.map-visual > .photo-image,
+.bridge-wrap > .photo-image,
+.close-scene > .photo-image {
+  width: 100%;
+  height: 100%;
+}
+
+.map-visual .photo-placeholder {
+  background: radial-gradient(circle at 65% 40%, rgba(112, 203, 176, 0.16), transparent 28%),
+      linear-gradient(145deg, #234d3b, #0a2018);
+}
+
+.bridge-wrap .photo-placeholder {
+  background: radial-gradient(circle at 50% 30%, rgba(201, 232, 106, 0.14), transparent 32%),
+      linear-gradient(145deg, #244d3c, #0b241b);
+}
+
+.close-scene .photo-placeholder {
+  opacity: 0.64;
+}
+
+.close-scene .photo-placeholder__content {
+  opacity: 0.9;
+}
+
+.concept-tag {
+  z-index: 2;
+}
+  
+
+/* Active menu state and keyboard focus */
+.menu button.is-active {
+  color: var(--accent);
+  background: rgba(201, 232, 106, 0.08);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+  </style>
+ </head>
+ <body>
+  <!-- EDITING GUIDE: Ubah judul, lokasi, teks, dan status langsung pada elemen HTML di tiap slide. Untuk foto, cari komentar SLOT FOTO 01-04. Simpan foto di folder assets/ yang sejajar dengan file HTML. Navigasi/animasi berada di bagian script paling bawah. -->
+  <div class="shell" id="shell">
+   <div class="grain">
+   </div>
+   <header class="topbar">
+    <div class="brand">
+     <div class="brand-mark">
+      SM
+     </div>
+     <div class="brand-text">
+      FIELD NOTES / INFRASTRUCTURE
+      <span>
+       PRESENTASI KONSEP PROYEK
+      </span>
+     </div>
+    </div>
+    <div class="top-right">
+     <div class="draft-pill">
+      Draf · Untuk diskusi tim
+     </div>
+     <button aria-label="Buka daftar slide" class="icon-btn" id="menuToggle" title="Daftar slide">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+       <path d="M4 7h16M4 12h16M4 17h16">
+       </path>
+      </svg>
+     </button>
+     <button aria-label="Layar penuh" class="icon-btn" id="fullToggle" title="Layar penuh">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+       <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5">
+       </path>
+      </svg>
+     </button>
+    </div>
+   </header>
+   <nav aria-label="Daftar slide" class="menu" id="slideMenu">
+   </nav>
+   <main aria-live="polite" class="stage">
+    <!-- 01 / COVER -->
+    <section class="slide active" data-title="Pembuka">
+     <div aria-hidden="true" class="hero-art">
+      <div class="scene">
+       <!-- SLOT FOTO 01 — COVER. Untuk memasang foto, ganti isi .photo-placeholder (bagian dalamnya saja) dengan: <img class="photo-image" src="assets/foto-cover.jpg" alt="Foto panorama Sungai Mose">. Jangan hapus div pembungkusnya. -->
+       <div aria-label="Slot foto utama untuk lokasi proyek Sungai Mose" class="photo-placeholder photo-placeholder--cover" data-photo-slot="cover" role="img">
+         <img class="photo-image"
+        src="assets/1.jpeg"
+        alt="Kondisi Sungai Mose di lokasi proyek">
+       </div>
+      </div>
+      <div class="orbit">
+      </div>
+     </div>
+     <div class="cover-copy">
+      <p class="eyebrow reveal">
+       Papua Barat · Infrastruktur penghubung
+      </p>
+      <h1 class="reveal d2">
+       Jembatan
+       <br/>
+       <em>
+        Sungai Mose
+       </em>
+      </h1>
+      <p class="lead reveal d3">
+       Gagasan konektivitas untuk Halomi, Distrik Babo, Kabupaten Teluk Bintuni.
+      </p>
+      <div class="cover-meta reveal d4">
+       <span class="meta-chip">
+        HALOMI
+       </span>
+       <span class="meta-chip">
+        DISTRIK BABO
+       </span>
+       <span class="meta-chip">
+        TELUK BINTUNI
+       </span>
+      </div>
+      <div class="scroll-cue reveal d4">
+       <span>
+       </span>
+       Mulai eksplorasi
+      </div>
+     </div>
+     <div class="side-note">
+      Rencana · Data tapak perlu diverifikasi
+     </div>
+    </section>
+    <!-- 02 / CONTEXT -->
+    <section class="slide" data-title="Identitas lokasi">
+     <div class="split">
+      <div>
+       <p class="eyebrow reveal">
+        01 / Konteks proyek
+       </p>
+       <h2 class="reveal d2">
+        Berangkat dari
+        <em style="color:var(--accent);font-style:normal">
+         lokasi
+        </em>
+        yang tepat.
+       </h2>
+       <p class="lead reveal d3">
+        Identitas lokasi menjadi dasar untuk memastikan kebutuhan, batas area pekerjaan, dan pemangku kepentingan yang perlu dilibatkan.
+       </p>
+       <p class="small-note reveal d4">
+        Nama lokasi mengikuti informasi awal dari tim. Titik koordinat dan batas tapak belum dimasukkan.
+       </p>
+      </div>
+      <div class="panel reveal d2">
+       <div class="micro">
+        Identitas lokasi · draf
+       </div>
+       <div class="location-stack">
+        <div class="location-row">
+         <div class="loc-num">
+          01
+         </div>
+         <div>
+          <div class="loc-label">
+           Wilayah
+          </div>
+          <div class="loc-value">
+           Kabupaten Teluk Bintuni
+          </div>
+         </div>
+         <div class="loc-status">
+          Dari tim
+         </div>
+        </div>
+        <div class="location-row">
+         <div class="loc-num">
+          02
+         </div>
+         <div>
+          <div class="loc-label">
+           Distrik
+          </div>
+          <div class="loc-value">
+           Babo
+          </div>
+         </div>
+         <div class="loc-status">
+          Dari tim
+         </div>
+        </div>
+        <div class="location-row">
+         <div class="loc-num">
+          03
+         </div>
+         <div>
+          <div class="loc-label">
+           Kampung / area
+          </div>
+          <div class="loc-value">
+           Halomi
+          </div>
+         </div>
+         <div class="loc-status">
+          Perlu cek ejaan
+         </div>
+        </div>
+        <div class="location-row">
+         <div class="loc-num">
+          04
+         </div>
+         <div>
+          <div class="loc-label">
+           Bentang air
+          </div>
+          <div class="loc-value">
+           Sungai Mose
+          </div>
+         </div>
+         <div class="loc-status">
+          Perlu titik lokasi
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- 03 / INTENT -->
+    <section class="slide" data-title="Arah manfaat">
+     <div style="width:100%;max-width:1250px;margin:auto">
+      <p class="eyebrow reveal">
+       02 / Arah manfaat
+      </p>
+      <h2 class="reveal d2">
+       Apa yang ingin
+       <br/>
+       kita
+       <em style="color:var(--accent);font-style:normal">
+        hubungkan?
+       </em>
+      </h2>
+      <p class="lead reveal d3">
+       Berikut arah tujuan awal untuk dibahas bersama. Manfaat dan kebutuhan aktual harus dikonfirmasi melalui konsultasi masyarakat serta pengumpulan data lapangan.
+      </p>
+      <div class="purpose-grid">
+       <article class="purpose-card reveal d2">
+        <div class="card-index">
+         01 / AKSES
+        </div>
+        <h3>
+         Konektivitas wilayah
+        </h3>
+        <p>
+         Mendukung keterhubungan antarlokasi dan akses ke layanan atau kegiatan masyarakat.
+        </p>
+       </article>
+       <article class="purpose-card reveal d3">
+        <div class="card-index">
+         02 / KESELAMATAN
+        </div>
+        <h3>
+         Penyeberangan yang andal
+        </h3>
+        <p>
+         Mengupayakan pilihan penyeberangan yang aman sesuai kondisi sungai dan kebutuhan pengguna.
+        </p>
+       </article>
+       <article class="purpose-card reveal d4">
+        <div class="card-index">
+         03 / KEBERLANJUTAN
+        </div>
+        <h3>
+         Aktivitas masyarakat
+        </h3>
+        <p>
+         Mempertimbangkan mobilitas warga, kegiatan ekonomi, dan dampak sosial-lingkungan.
+        </p>
+       </article>
+      </div>
+      <p class="small-note reveal d4">
+       Catatan: ini merupakan sasaran konseptual, bukan klaim bahwa kondisi atau manfaat tersebut telah terukur.
+      </p>
+     </div>
+    </section>
+    <!-- 04 / SITE DATA -->
+    <section class="slide" data-title="Data kondisi tapak">
+     <div class="split">
+      <div>
+       <p class="eyebrow reveal">
+        03 / Memahami tapak
+       </p>
+       <h2 class="reveal d2">
+        Desain yang baik dimulai dari
+        <em style="color:var(--accent);font-style:normal">
+         data lapangan.
+        </em>
+       </h2>
+       <p class="lead reveal d3">
+        Sebelum menentukan tipe dan dimensi jembatan, tim perlu memahami geometri sungai, kondisi tanah, hidrologi, akses, dan konteks lingkungan.
+       </p>
+       <div class="data-layout reveal d4">
+        <div class="data-cell">
+         <div class="data-name">
+          Koordinat &amp; trase
+         </div>
+         <div class="data-val">
+          Titik dan akses menuju lokasi
+         </div>
+         <div class="pending">
+          Perlu data
+         </div>
+        </div>
+        <div class="data-cell">
+         <div class="data-name">
+          Geometri sungai
+         </div>
+         <div class="data-val">
+          Lebar, kedalaman, tebing
+         </div>
+         <div class="pending">
+          Perlu survei
+         </div>
+        </div>
+        <div class="data-cell">
+         <div class="data-name">
+          Hidrologi
+         </div>
+         <div class="data-val">
+          Debit dan muka air banjir
+         </div>
+         <div class="pending">
+          Perlu analisis
+         </div>
+        </div>
+        <div class="data-cell">
+         <div class="data-name">
+          Geoteknik
+         </div>
+         <div class="data-val">
+          Kondisi tanah dan fondasi
+         </div>
+         <div class="pending">
+          Perlu investigasi
+         </div>
+        </div>
+       </div>
+      </div>
+      <div aria-label="Area foto dokumentasi kondisi Sungai Mose; ganti slot ini dengan foto aktual." class="map-visual reveal d3">
+       <!-- SLOT FOTO 02 — KONDISI TAPAK. Ganti isi .photo-placeholder (bagian dalamnya saja) dengan: <img class="photo-image" src="assets/foto-kondisi-sungai.jpg" alt="Kondisi Sungai Mose">. Jangan hapus div pembungkusnya. -->
+       <div aria-label="Slot foto kondisi sungai dan area studi" class="photo-placeholder photo-placeholder--site" data-photo-slot="site" role="img">
+         <img class="photo-image"
+        src="assets/2.jpeg"
+        alt="Kondisi Sungai Mose di lokasi proyek">
+       </div>
+        </span>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- 05 / CONCEPT -->
+    <section class="slide" data-title="Eksplorasi konsep">
+     <div class="split">
+      <div>
+       <p class="eyebrow reveal">
+        04 / Eksplorasi konsep
+       </p>
+       <h2 class="reveal d2">
+        Membentangkan koneksi, tanpa menebak
+        <em style="color:var(--accent);font-style:normal">
+         desain.
+        </em>
+       </h2>
+       <p class="lead reveal d3">
+        Area ini disiapkan untuk foto referensi jembatan. Foto hanya membantu membangun gambaran suasana dan tidak mewakili tipe struktur, bentang, dimensi, material, ataupun desain final.
+       </p>
+       <div class="panel reveal d4" style="margin-top:24px;padding:20px 22px">
+        <div class="micro">
+         Hal yang akan menentukan konsep
+        </div>
+        <p style="font-size:13px;line-height:1.7;color:#d9e5d8;margin:13px 0 0">
+         Bentang efektif · ruang bebas banjir · kondisi tanah · beban rencana · akses konstruksi · dampak lingkungan dan sosial.
+        </p>
+       </div>
+      </div>
+      <div class="bridge-wrap reveal d3">
+       <div class="concept-tag">
+        Foto referensi · bukan desain final
+       </div>
+       <!-- SLOT FOTO 03 — REFERENSI JEMBATAN. Ganti isi .photo-placeholder (bagian dalamnya saja) dengan: <img class="photo-image" src="assets/foto-referensi-jembatan.jpg" alt="Foto referensi jembatan, bukan desain final">. Jangan hapus div pembungkusnya. -->
+       <div aria-label="Slot foto referensi jembatan, bukan gambar desain teknis" class="photo-placeholder photo-placeholder--bridge-reference" data-photo-slot="bridge-reference" role="img">
+         <img class="photo-image"
+        src="assets/3.jpeg"
+        alt="Kondisi Sungai Mose di lokasi proyek">
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- 06 / DELIVERY -->
+    <section class="slide" data-title="Tahapan perencanaan">
+     <div style="width:100%;max-width:1280px;margin:auto">
+      <p class="eyebrow reveal">
+       05 / Rangka kerja
+      </p>
+      <h2 class="reveal d2">
+       Dari survei menuju jembatan yang
+       <em style="color:var(--accent);font-style:normal">
+        siap dibangun.
+       </em>
+      </h2>
+      <p class="lead reveal d3">
+       Tahapan indikatif berikut dapat menjadi kerangka kerja awal. Urutan dan jadwal final perlu disesuaikan dengan ruang lingkup serta persetujuan tim.
+      </p>
+      <div class="process">
+       <article class="step reveal d2">
+        <div class="step-dot">
+         01
+        </div>
+        <h3>
+         Survei &amp; konsultasi
+        </h3>
+        <p>
+         Topografi, hidrologi, geoteknik, akses, dan kebutuhan warga.
+        </p>
+       </article>
+       <article class="step reveal d3">
+        <div class="step-dot">
+         02
+        </div>
+        <h3>
+         Studi alternatif
+        </h3>
+        <p>
+         Membandingkan opsi trase, tipe struktur, risiko, dan biaya.
+        </p>
+       </article>
+       <article class="step reveal d4">
+        <div class="step-dot">
+         03
+        </div>
+        <h3>
+         Desain &amp; perizinan
+        </h3>
+        <p>
+         Perhitungan teknis, dokumen desain, serta persetujuan terkait.
+        </p>
+       </article>
+       <article class="step reveal d2">
+        <div class="step-dot">
+         04
+        </div>
+        <h3>
+         Konstruksi
+        </h3>
+        <p>
+         Pengadaan, metode kerja, pengawasan mutu, dan keselamatan.
+        </p>
+       </article>
+       <article class="step reveal d3">
+        <div class="step-dot">
+         05
+        </div>
+        <h3>
+         Uji &amp; serah terima
+        </h3>
+        <p>
+         Pemeriksaan, dokumentasi, dan rencana pemeliharaan.
+        </p>
+       </article>
+      </div>
+      <p class="small-note reveal d4">
+       Belum ada jadwal, anggaran, atau status pelaksanaan yang diasumsikan dalam draf ini.
+      </p>
+     </div>
+    </section>
+    <!-- 07 / TEAM ALIGNMENT -->
+    <section class="slide" data-title="Persetujuan tim">
+     <div class="split">
+      <div>
+       <p class="eyebrow reveal">
+        06 / Tata kelola keputusan
+       </p>
+       <h2 class="reveal d2">
+        Tidak ada angka final sebelum
+        <em style="color:var(--accent);font-style:normal">
+         disepakati.
+        </em>
+       </h2>
+       <p class="lead reveal d3">
+        Daftar ini membantu tim memisahkan data yang sudah tersedia, data yang perlu dikumpulkan, dan keputusan yang masih harus dibahas.
+       </p>
+      </div>
+      <div class="panel reveal d3">
+       <div class="micro">
+        Agenda validasi bersama
+       </div>
+       <div class="decision-list">
+        <div class="decision">
+         <div class="n">
+          01
+         </div>
+         <div class="q">
+          Koordinat dan batas lokasi jembatan
+         </div>
+         <div class="s">
+          Konfirmasi
+         </div>
+        </div>
+        <div class="decision">
+         <div class="n">
+          02
+         </div>
+         <div class="q">
+          Kebutuhan pengguna dan kelas jalan
+         </div>
+         <div class="s">
+          Kaji
+         </div>
+        </div>
+        <div class="decision">
+         <div class="n">
+          03
+         </div>
+         <div class="q">
+          Data sungai dan banjir rencana
+         </div>
+         <div class="s">
+          Survei
+         </div>
+        </div>
+        <div class="decision">
+         <div class="n">
+          04
+         </div>
+         <div class="q">
+          Alternatif struktur dan fondasi
+         </div>
+         <div class="s">
+          Analisis
+         </div>
+        </div>
+        <div class="decision">
+         <div class="n">
+          05
+         </div>
+         <div class="q">
+          Anggaran, jadwal, dan sumber pendanaan
+         </div>
+         <div class="s">
+          Belum ada
+         </div>
+        </div>
+        <div class="decision">
+         <div class="n">
+          06
+         </div>
+         <div class="q">
+          Dampak sosial-lingkungan dan perizinan
+         </div>
+         <div class="s">
+          Periksa
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- 08 / CLOSE -->
+    <section class="slide" data-title="Penutup">
+     <div aria-hidden="true" class="close-scene">
+      <!-- SLOT FOTO 04 — PENUTUP. Ganti isi .photo-placeholder (bagian dalamnya saja) dengan: <img class="photo-image" src="assets/foto-penutup.jpg" alt="Dokumentasi lokasi atau kegiatan tim">. Jangan hapus div pembungkusnya. -->
+      <div aria-label="Slot foto penutup presentasi" class="photo-placeholder photo-placeholder--closing" data-photo-slot="closing" role="img">
+        <img class="photo-image"
+        src="assets/4.jpeg"
+        alt="Kondisi Sungai Mose di lokasi proyek">
+      </div>
+     </div>
+     <div class="closing">
+      <p class="eyebrow reveal">
+       Penutup / Langkah berikutnya
+      </p>
+      <h2 class="reveal d2">
+       Rencana yang kuat
+       <br/>
+       dimulai dari
+       <span>
+        data yang benar.
+       </span>
+      </h2>
+      <p class="lead reveal d3">
+       Mari sepakati informasi tapak, dengarkan kebutuhan masyarakat, lalu kembangkan solusi jembatan yang aman, tepat guna, dan dapat dipertanggungjawabkan.
+      </p>
+      <div class="cover-meta reveal d4">
+       <span class="meta-chip">
+        JEMBATAN SUNGAI MOSE
+       </span>
+       <span class="meta-chip">
+        HALOMI · BABO
+       </span>
+      </div>
+     </div>
+    </section>
+   </main>
+   <div class="help">
+    Gunakan ← → atau spasi untuk berpindah slide
+   </div>
+   <nav aria-label="Indikator slide" class="slide-index" id="slideIndex">
+   </nav>
+   <footer class="bottom-bar">
+    <div class="counter">
+     <strong id="current">
+      01
+     </strong>
+     <span id="total">
+      / 08
+     </span>
+    </div>
+    <div aria-label="Progress presentasi" class="progress">
+     <i id="progressFill">
+     </i>
+    </div>
+    <div class="controls">
+     <button aria-label="Slide sebelumnya" class="nav-btn" id="prevBtn">
+      <svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+       <path d="M19 12H5m7 7-7-7 7-7">
+       </path>
+      </svg>
+      <span class="word">
+       Sebelumnya
+      </span>
+     </button>
+     <button aria-label="Slide berikutnya" class="nav-btn primary" id="nextBtn">
+      <span class="word">
+       Berikutnya
+      </span>
+      <svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+       <path d="M5 12h14m-7-7 7 7-7 7">
+       </path>
+      </svg>
+     </button>
+    </div>
+   </footer>
+  </div>
+  <script>
+   (() => {
+  // =========================================================
+  // 1. ELEMENT REFERENCES
+  // =========================================================
+  const shell = document.getElementById('shell');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const currentLabel = document.getElementById('current');
+  const totalLabel = document.getElementById('total');
+  const progressFill = document.getElementById('progressFill');
+  const previousButton = document.getElementById('prevBtn');
+  const nextButton = document.getElementById('nextBtn');
+  const menu = document.getElementById('slideMenu');
+  const menuToggle = document.getElementById('menuToggle');
+  const fullscreenToggle = document.getElementById('fullToggle');
+  const slideIndex = document.getElementById('slideIndex');
+
+  // Adjust these values to change presentation behaviour.
+  const TRANSITION_DURATION_MS = 820;
+  const SWIPE_DISTANCE_PX = 55;
+
+  let activeSlide = 0;
+  let isTransitioning = false;
+  let touchStartX = null;
+
+  // =========================================================
+  // 2. BUILD SLIDE MENU AND SIDE INDICATORS
+  // =========================================================
+  slides.forEach((slide, index) => {
+    const slideTitle = slide.dataset.title || `Slide ${index + 1}`;
+    const slideNumber = String(index + 1).padStart(2, '0');
+
+    const menuItem = document.createElement('button');
+    const menuNumber = document.createElement('span');
+    menuNumber.textContent = slideNumber;
+    menuItem.append(menuNumber, document.createTextNode(slideTitle));
+    menuItem.type = 'button';
+    menuItem.addEventListener('click', () => {
+      goToSlide(index);
+      closeMenu();
+    });
+    menu.appendChild(menuItem);
+
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'index-dot';
+    dot.setAttribute('aria-label', `Buka slide ${index + 1}: ${slideTitle}`);
+    dot.addEventListener('click', () => goToSlide(index));
+    slideIndex.appendChild(dot);
+  });
+
+  const menuItems = Array.from(menu.querySelectorAll('button'));
+  const indexDots = Array.from(slideIndex.querySelectorAll('button'));
+
+  // =========================================================
+  // 3. NAVIGATION
+  // =========================================================
+  function updateControls() {
+    const slideNumber = activeSlide + 1;
+    const progressPercent = (slideNumber / slides.length) * 100;
+
+    currentLabel.textContent = String(slideNumber).padStart(2, '0');
+    totalLabel.textContent = `/ ${String(slides.length).padStart(2, '0')}`;
+    progressFill.style.width = `${progressPercent}%`;
+
+    previousButton.disabled = activeSlide === 0;
+    nextButton.disabled = activeSlide === slides.length - 1;
+
+    menuItems.forEach((item, index) => {
+      const isActive = index === activeSlide;
+      item.classList.toggle('is-active', isActive);
+      if (isActive) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+
+    indexDots.forEach((dot, index) => {
+      const isActive = index === activeSlide;
+      dot.classList.toggle('active', isActive);
+      dot.setAttribute('aria-current', String(isActive));
+    });
+  }
+
+  function goToSlide(requestedIndex) {
+    const targetIndex = Math.max(0, Math.min(slides.length - 1, requestedIndex));
+    if (targetIndex === activeSlide || isTransitioning) return;
+
+    isTransitioning = true;
+    const previousIndex = activeSlide;
+    const movingForward = targetIndex > previousIndex;
+
+    slides[previousIndex].classList.remove('active');
+    slides[previousIndex].classList.toggle('exit-up', movingForward);
+
+    activeSlide = targetIndex;
+    slides[activeSlide].classList.remove('exit-up');
+    slides[activeSlide].classList.add('active');
+
+    updateControls();
+
+    window.setTimeout(() => {
+      slides[previousIndex].classList.remove('exit-up');
+      isTransitioning = false;
+    }, TRANSITION_DURATION_MS);
+  }
+
+  previousButton.addEventListener('click', () => goToSlide(activeSlide - 1));
+  nextButton.addEventListener('click', () => goToSlide(activeSlide + 1));
+
+  // =========================================================
+  // 4. SLIDE MENU
+  // =========================================================
+  function closeMenu() {
+    menu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (event) => {
+    const clickedInsideMenu = menu.contains(event.target);
+    const clickedMenuButton = menuToggle.contains(event.target);
+    if (!clickedInsideMenu && !clickedMenuButton) closeMenu();
+  });
+
+  // =========================================================
+  // 5. FULLSCREEN
+  // =========================================================
+  fullscreenToggle.addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await shell.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.warn('Mode layar penuh tidak tersedia:', error);
+    }
+  });
+
+  // =========================================================
+  // 6. KEYBOARD SHORTCUTS
+  // =========================================================
+  document.addEventListener('keydown', (event) => {
+    const target = event.target;
+    const isInteractiveElement = target.matches('button, input, textarea, select, [contenteditable="true"]');
+    if (isInteractiveElement) return;
+
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+      event.preventDefault();
+      goToSlide(activeSlide + 1);
+    }
+
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(event.key)) {
+      event.preventDefault();
+      goToSlide(activeSlide - 1);
+    }
+
+    if (event.key === 'Home') goToSlide(0);
+    if (event.key === 'End') goToSlide(slides.length - 1);
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  // =========================================================
+  // 7. TOUCH / SWIPE NAVIGATION
+  // =========================================================
+  shell.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+
+  shell.addEventListener('touchend', (event) => {
+    if (touchStartX === null) return;
+
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > SWIPE_DISTANCE_PX) {
+      goToSlide(activeSlide + (distance < 0 ? 1 : -1));
+    }
+    touchStartX = null;
+  }, { passive: true });
+
+  // =========================================================
+  // 8. SUBTLE PARALLAX EFFECT
+  // =========================================================
+  shell.addEventListener('mousemove', (event) => {
+    const bounds = shell.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+    shell.style.setProperty('--mx', x.toFixed(3));
+    shell.style.setProperty('--my', y.toFixed(3));
+  });
+
+  shell.addEventListener('mouseleave', () => {
+    shell.style.setProperty('--mx', '0');
+    shell.style.setProperty('--my', '0');
+  });
+
+  // =========================================================
+  // 9. INITIAL STATE
+  // =========================================================
+  updateControls();
+})();
+  </script>
+ </body>
+</html>
